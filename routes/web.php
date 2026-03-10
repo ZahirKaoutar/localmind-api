@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Catch-all route: serves the Vue.js SPA for all non-API routes
+Route::get('/{any?}', function () {
+    return view('app');
+})->where('any', '.*');
